@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Panda Bear Apology to Juju</title>
+<meta name="viewport" content="width=650, initial-scale=1" />
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  background: repeating-linear-gradient(-45deg, #fff7fa, #e0f7fa 80px, #fff7fa 160px);
+  position: relative;
+}
+.bg-hieee {
+  pointer-events: none;
+  user-select: none;
+  position: fixed;
+  left: 0; top: 0; width: 100vw; height: 100vh; z-index: 0;
+  font-size: 2.5em; color: #e8b1d0; opacity: 0.15;
+  text-align: center; white-space: pre; letter-spacing: 0.1em;
+  font-weight: bold;
+}
+.container {
+  max-width: 650px;
+  margin: 44px auto 30px auto;
+  background: rgba(255,255,255,0.92);
+  border-radius: 30px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.13);
+  padding: 38px 28px 24px 28px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+h1, h2 {
+  color: #e47a7a;
+  margin-bottom: 14px;
+  font-size: 2em;
+  font-family: inherit;
+}
+.slide-img, .slide-gif {
+  width: 260px;
+  max-width: 90vw;
+  margin: 18px auto;
+  display: block;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.slide-img-small {
+  width: 120px;
+  margin: 8px auto;
+  display: block;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+.slide-text {
+  margin: 18px 0;
+  font-size: 1.18em;
+  color: #5b4a3c;
+  line-height: 1.6;
+}
+.open-btn {
+  background: #ffd1dc;
+  color: #a12c2c;
+  border: none;
+  border-radius: 24px;
+  padding: 15px 40px;
+  font-size: 1.3em;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 28px;
+  font-family: inherit;
+}
+.open-btn:hover {
+  background: #ffb6c1;
+}
+.nav-btns {
+  margin: 32px 0 8px 0;
+}
+.nav-btn {
+  background: #e47a7a;
+  color: #fff;
+  border: none;
+  border-radius: 18px;
+  padding: 11px 32px;
+  margin: 0 13px;
+  font-size: 1.15em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.nav-btn:disabled {
+  background: #f7c6c6;
+  color: #fff;
+  cursor: not-allowed;
+}
+.slide-indicator {
+  font-size: 1.05em;
+  color: #a98b6a;
+  margin-top: 6px;
+}
+.box-top {
+  background: #f6eaf6;
+  border-radius: 15px;
+  padding: 13px 15px 8px 15px;
+  margin-bottom: 9px;
+  font-size: 1.12em;
+  color: #a2366d;
+  font-weight: bold;
+}
+.box-bottom {
+  background: #eaf6ef;
+  border-radius: 15px;
+  padding: 11px 15px 8px 15px;
+  margin-top: 12px;
+  font-size: 1.1em;
+  color: #376d56;
+  font-weight: bold;
+}
+.game-area {
+  margin: 0 auto;
+  width: 340px;
+  height: 130px;
+  position: relative;
+  background: #fff9f1;
+  border-radius: 20px;
+  box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  overflow: hidden;
+}
+.game-panda {
+  position: absolute;
+  left: 10px;
+  top: 40px;
+  width: 64px;
+  height: 64px;
+  cursor: grab;
+  z-index: 2;
+  transition: left 0.15s, top 0.15s;
+  border-radius: 50%;
+}
+.game-bear {
+  position: absolute;
+  right: 10px;
+  top: 40px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  z-index: 1;
+}
+.game-heart {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  z-index: 1;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  animation: pulse 1s infinite alternate;
+}
+.game-heart.heart1 { left: 100px; top: 25px;}
+.game-heart.heart2 { left: 158px; top: 80px;}
+.game-heart.heart3 { left: 225px; top: 45px;}
+@keyframes pulse {
+  from { transform: scale(1);}
+  to { transform: scale(1.2);}
+}
+@media (max-width: 700px) {
+  .container {
+    max-width: 99vw;
+    padding: 2vw;
+  }
+  .slide-img, .slide-gif {
+    width: 96vw;
+    max-width: 340px;
+  }
+  .game-area { width: 98vw; min-width: 220px; max-width: 99vw;}
+}
+</style>
+</head>
+<body>
+<div class="bg-hieee">
+  hieeee&nbsp;&nbsp;&nbsp;hiiieee&nbsp;&nbsp;&nbsp;hiiiieee&nbsp;&nbsp;&nbsp;hieeiiiee&nbsp;&nbsp;&nbsp;hiiiieee
+</div>
+<div class="container">
+  <h1 id="slide-title"></h1>
+  <div id="slide-content"></div>
+  <div class="nav-btns" style="display:none;" id="nav-btns">
+    <button id="prev-btn" class="nav-btn">Previous</button>
+    <button id="next-btn" class="nav-btn">Next</button>
+  </div>
+  <div class="slide-indicator" id="slide-indicator"></div>
+</div>
+<script>
+const slides = [
+  // 1. Click to open + Apology Letter
+  {
+    title: "",
+    content: `
+      <button class="open-btn" id="open-btn">Click to Open</button>
+      <div id="apology-letter" style="display:none;">
+        <h1>Apology Letter</h1>
+        <div class="slide-text" style="font-size:1.5em;margin-bottom:14px;">
+          Dear Juju ❤️🌻
+        </div>
+        <div class="slide-text" style="background:#fff9f9; border-radius:16px; padding:20px 18px 14px 18px; text-align:left; max-width:510px; margin:0 auto;">
+          I want to offer you my sincere apologies. I know there have been times when I let you down and I deeply regret the way I may have hurt you. Please forgive me for my mistakes, for the things I did wrong, and even for the things I failed to do. You mean more to me than words can capture, and I never want to take your love or presence for granted. I only wish to grow with you, to love you better, and to always stand by you the way you deserve.<br><br>
+          There is something down for you as well.
+        </div>
+        <div class="slide-text" style="margin-top:24px;font-size:1.2em;">Yours sincerely, mum-mum ❤️</div>
+      </div>
+    `
+  },
+  // 2. Game Slide (with crying panda image)
+  {
+    title: "Panda Bear Game",
+    content: `
+      <div class="slide-text">Help Panda collect all the hearts and reach Bear! 🐼❤️🐻 ....</div>
+      <img src="https://user-images.githubusercontent.com/your-image1.jpg" alt="Crying Panda" class="slide-img" />
+      <div style="display:flex;justify-content:center;width:100%;">
+        <div class="game-area" id="game-area">
+          <img src="https://media.giphy.com/media/4Zo41lhzKt6iZ8xff9/giphy.gif"
+            alt="Panda" class="game-panda" id="panda-game" draggable="false" />
+          <img src="https://media.giphy.com/media/kyLYXonQYYfwYDIeZl/giphy.gif"
+            alt="Bear" class="game-bear" id="bear-game" />
+          <img src="https://emoji.slack-edge.com/T024FPYBQ/heart/0f2b5f7c9a8e2f8c.gif" class="game-heart heart1" id="game-heart1" />
+          <img src="https://emoji.slack-edge.com/T024FPYBQ/heart/0f2b5f7c9a8e2f8c.gif" class="game-heart heart2" id="game-heart2" />
+          <img src="https://emoji.slack-edge.com/T024FPYBQ/heart/0f2b5f7c9a8e2f8c.gif" class="game-heart heart3" id="game-heart3" />
+        </div>
+      </div>
+      <div class="slide-text" style="font-size:1em;color:#b16b6b">(Drag the panda with your mouse or finger to collect all hearts before reaching the bear!)</div>
+    `
+  },
+  // 3. Apology verse slide (with heading)
+  {
+    title: "",
+    content: `
+      <h2 style="color:#e47a7a;font-size:2em;margin-bottom:12px;">my apology verse</h2>
+      <div class="box-top">I regret my careless mistakes and the pain they caused.</div>
+      <img src="https://media.giphy.com/media/26xBwdIuRJiAIqHwA/giphy.gif"
+        alt="Panda and Bear Dancing" class="slide-gif" />
+      <div class="box-bottom">I am truly sorry and promise to do better.</div>
+    `
+  },
+  // 4. Heartfelt apology verse (replace image)
+  {
+    title: "",
+    content: `
+      <h2 style="margin-bottom:4px;">I am sorry for the moments I hurt you, for the words I should have never said, for the time I made you feel less loved, when all I wanted was to be your safe place instead. I know I have made mistakes, and I carry the weight of them every day. But my heart belongs only to you, and I will never stop choosing you in every way. Please forgive me, Juju. Let me heal what I have broken, and show you, with my love, not just what's broken. Here is something, down, as well, for you, as well. Yours sincerely, Mummum🩷</h2>
+      <img src="https://user-images.githubusercontent.com/your-image2.jpg" alt="Panda and Bear Dancing" class="slide-img" />
+    `
+  },
+  // 5. Will you forgive me? Panda and bear dancing (text update)
+  {
+    title: "Will you forgive me?",
+    content: `
+      <img src="https://media.giphy.com/media/2A75RyXVzzSI2bx4Gj/giphy.gif"
+        alt="Panda and Bear Dancing" class="slide-gif" />
+      <div class="slide-text">Can you smile a little my angry bird? And then my cutest angry bird. Panda and bear are dancing for your forgiveness. I hope you forgive me.</div>
+    `
+  },
+  // 6. Angry Bird Slide (with two new images)
+  {
+    title: "This is for my angry bird",
+    content: `
+      <div class="slide-text">Can you smile a little, my angry bird? My cutest angry bird.<br><br>And additionally, can you come and give me a very very very tight huggie?</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;">
+        <div>
+          <img src="https://user-images.githubusercontent.com/your-image3.jpg" alt="Young couple" class="slide-img-small"/>
+          <div class="slide-text"><b>This is us</b></div>
+        </div>
+        <div>
+          <img src="https://user-images.githubusercontent.com/your-image4.jpg" alt="Old couple with kids" class="slide-img-small"/>
+          <div class="slide-text"><b>This will be us soon.<br>And don't be angry.</b></div>
+        </div>
+      </div>
+    `
+  },
+  // 7. I love you my juju puju (edit "shown to" to "shountu")
+  {
+    title: "",
+    content: `
+      <h2 style="color:#e47a7a;font-size:2.2em;margin-bottom:0.5em;">I love you, my juju puju, shountu baby bear.</h2>
+    `
+  },
+  // 8. P.S. & closing (edit "mom mom" to "mummum ❤️")
+  {
+    title: "",
+    content: `
+      <div class="slide-text" style="font-size:1.2em;">
+        P.S. It took me my entire day to make this site for you.<br>
+        I did my own coding only for you.<br>
+        This site is only for my most handsome, pretty, and... Santu Juju.<br><br>
+        <b>always your mummum ❤️</b>
+      </div>
+    `
+  }
+];
+
+let slide = 0;
+
+function renderSlide() {
+  let nav = document.getElementById('nav-btns');
+  let ind = document.getElementById('slide-indicator');
+  document.getElementById('slide-title').innerHTML = slides[slide].title;
+  document.getElementById('slide-content').innerHTML = slides[slide].content;
+  ind.innerText = slide === 0 ? "" : `Slide ${slide} of ${slides.length-1}`;
+  nav.style.display = slide === 0 ? "none" : "block";
+  if (slide === 0) {
+    document.getElementById('open-btn').onclick = function() {
+      document.getElementById('open-btn').style.display = 'none';
+      document.getElementById('apology-letter').style.display = 'block';
+      document.getElementById('nav-btns').style.display = 'block';
+      ind.innerText = `Slide 1 of ${slides.length-1}`;
+      slide = 1;
+    };
+  }
+  if (slide === 1) {
+    let panda = document.getElementById('panda-game');
+    let bear = document.getElementById('bear-game');
+    let area = document.getElementById('game-area');
+    let hearts = [
+      document.getElementById('game-heart1'),
+      document.getElementById('game-heart2'),
+      document.getElementById('game-heart3')
+    ];
+    let rects = [
+      {x:100, y:25, w:30, h:30},
+      {x:158, y:80, w:30, h:30},
+      {x:225, y:45, w:30, h:30}
+    ];
+    let collected = [false, false, false];
+    let dragging = false;
+    let offsetX = 0, offsetY = 0;
+
+    function getPos(e) {
+      let areaRect = area.getBoundingClientRect();
+      if(e.touches) {
+        return {
+          x: e.touches[0].clientX - areaRect.left,
+          y: e.touches[0].clientY - areaRect.top
+        };
+      } else {
+        return {
+          x: e.clientX - areaRect.left,
+          y: e.clientY - areaRect.top
+        };
+      }
+    }
+    function startDrag(e) {
+      dragging = true;
+      let pos = getPos(e);
+      offsetX = pos.x - parseInt(panda.style.left || 10);
+      offsetY = pos.y - parseInt(panda.style.top || 40);
+      e.preventDefault();
+    }
+    function onDrag(e) {
+      if (!dragging) return;
+      let pos = getPos(e);
+      let newX = pos.x - offsetX;
+      let newY = pos.y - offsetY;
+      newX = Math.max(0, Math.min(newX, area.clientWidth - panda.clientWidth));
+      newY = Math.max(0, Math.min(newY, area.clientHeight - panda.clientHeight));
+      panda.style.left = newX + 'px';
+      panda.style.top = newY + 'px';
+      for (let i=0;i<3;i++) {
+        if (!collected[i]) {
+          let hx = rects[i].x, hy = rects[i].y, hw = rects[i].w, hh = rects[i].h;
+          let px = newX, py = newY, pw = panda.clientWidth, ph = panda.clientHeight;
+          if (px+pw/2 > hx && px+pw/2 < hx+hw && py+ph/2 > hy && py+ph/2 < hy+hh) {
+            collected[i] = true;
+            hearts[i].style.opacity = 0.2;
+          }
+        }
+      }
+    }
+    function stopDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      let px = parseInt(panda.style.left || 10);
+      let py = parseInt(panda.style.top || 40);
+      let bearRect = bear.getBoundingClientRect();
+      let areaRect = area.getBoundingClientRect();
+      let bx = bearRect.left - areaRect.left;
+      let by = bearRect.top - areaRect.top;
+      let pw = panda.clientWidth, ph = panda.clientHeight;
+      let bw = bear.clientWidth, bh = bear.clientHeight;
+      if (
+        px + pw > bx &&
+        px < bx + bw &&
+        py + ph > by &&
+        py < by + bh
+      ) {
+        if (collected.every(Boolean)) {
+          setTimeout(()=>{
+            alert('Yay! Panda and Bear are together 🐼❤️🐻\nYou got all the hearts!');
+          }, 100);
+        } else {
+          setTimeout(()=>{
+            alert('Collect ALL the hearts before reaching the bear!');
+          }, 100);
+        }
+      }
+    }
+    panda.style.left = '10px';
+    panda.style.top = '40px';
+    panda.addEventListener('mousedown', startDrag);
+    document.addEventListener('mousemove', onDrag);
+    document.addEventListener('mouseup', stopDrag);
+    panda.addEventListener('touchstart', startDrag, {passive:false});
+    document.addEventListener('touchmove', onDrag, {passive:false});
+    document.addEventListener('touchend', stopDrag);
+    renderSlide.cleanup = function() {
+      panda.removeEventListener('mousedown', startDrag);
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
+      panda.removeEventListener('touchstart', startDrag);
+      document.removeEventListener('touchmove', onDrag);
+      document.removeEventListener('touchend', stopDrag);
+    };
+  } else if (renderSlide.cleanup) {
+    renderSlide.cleanup();
+    renderSlide.cleanup = null;
+  }
+  document.getElementById('prev-btn').disabled = slide <= 1;
+  document.getElementById('next-btn').disabled = slide >= slides.length - 1;
+}
+document.getElementById('prev-btn').onclick = function() {
+  if (slide > 1) { slide -= 1; renderSlide(); }
+};
+document.getElementById('next-btn').onclick = function() {
+  if (slide < slides.length - 1) { slide += 1; renderSlide(); }
+};
+renderSlide();
+</script>
+</body>
+</html>
